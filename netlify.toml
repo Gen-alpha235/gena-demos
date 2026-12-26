@@ -1,0 +1,5 @@
+[build]
+  publish = "."
+  command = ""
+
+# Static demo bundle only. No build step, no environment variables, no external calls.
