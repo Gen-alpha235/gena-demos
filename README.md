@@ -24,8 +24,8 @@ Open either `index.html` in a browser, or serve this folder with any static serv
 2. Framework preset: none; build command: none; output directory: `.`.
 
 ### GitHub Pages
-1. Enable Pages in repo settings: source branch `main`, root folder.
-2. Static demos; check Terms for commercial use.
+1. Enable Pages in repo settings: Source: **GitHub Actions** (included `.github/workflows/deploy-pages.yml` builds and deploys automatically), or fallback: Deploy from a branch → `main` / root.
+2. Note: GitHub Pages is static and suitable for demos; public-repo Pages is free; check Terms for commercial use.
 
 ## Before public launch (each demo)
 
