@@ -1,39 +1,43 @@
-# Deploy-Ready Demo Bundle
+# GENA — public landing and demo previews
 
-**Status:** internal drafts. Deploy to a free commercial static tier only after user approves the preview.
+This repository hosts the public face of **GENA**, a self-hosted AI assistant for Windows, plus the static demo previews used to agree on layout and copy before a client build.
 
-## Contents
+**Start here:** open [`index.html`](index.html) — an overview of what GENA does, what is running today, how a request moves through the approvals gate and the audit ledger, and links to the demos.
 
-- `demo-a-repair/` — L1 fictional repair shop landing
-- `demo-b-tours/` — L2 fictional tour operator landing
-- `netlify.toml` — static publish config (no build command)
+## What is in here
 
-## How to preview locally
+| Path | What it is |
+|---|---|
+| `index.html` | GENA overview page (project landing) |
+| `demo-a-repair/` | Demo landing page — fictional repair shop |
+| `demo-b-tours/` | Demo landing page — fictional tour operator |
+| `netlify.toml` | Static publish config, no build step |
+| `.github/workflows/deploy-pages.yml` | GitHub Pages deployment |
 
-Open either `index.html` in a browser, or serve this folder with any static server.
+## Preview locally
 
-## Deploy options (free tiers, commercial use checked before choosing)
+Open `index.html` in a browser, or serve the folder with any static server:
 
-### Netlify
-1. Drag-and-drop this folder in the Netlify dashboard, or connect the Git repo.
-2. Publish directory: `.`; build command: none.
-3. Share the generated preview link with the user before any public listing.
+```
+python -m http.server 8080
+```
 
-### Cloudflare Pages
-1. Connect the Git repo or upload the folder in the Pages dashboard.
-2. Framework preset: none; build command: none; output directory: `.`.
+## Publish it
 
-### GitHub Pages
-1. Enable Pages in repo settings: Source: **GitHub Actions** (included `.github/workflows/deploy-pages.yml` builds and deploys automatically), or fallback: Deploy from a branch → `main` / root.
-2. Note: GitHub Pages is static and suitable for demos; public-repo Pages is free; check Terms for commercial use.
+- **GitHub Pages** — Settings → Pages → Source: *GitHub Actions* (the included workflow deploys on push), or *Deploy from a branch* → `main` / root.
+- **Netlify / Cloudflare Pages** — drag the folder in, or connect the repo. Build command: none. Output directory: `.` — check the host's terms before any commercial use.
 
-## Before public launch (each demo)
+## Before any public client launch
 
-- Replace placeholder business name, photos, reviews, and contact route with approved client facts.
-- Add privacy/contact line and cookie handling if analytics or pixels are added.
-- Run mobile/desktop screenshots via the Playwright test station reference.
-- Confirm the chosen host allows commercial use (Vercel Hobby does not).
+1. Replace placeholder business name, photos, reviews and contact route with approved client facts.
+2. Add the privacy and contact line, plus cookie handling if analytics or pixels are added.
+3. Take mobile and desktop screenshots to confirm layout.
+4. Confirm the chosen host permits commercial use (Vercel Hobby does not).
 
 ## Compliance note
 
-These demos contain no real business data. Do not reuse third-party photos, reviews, or testimonials without permission.
+No real business data, no third-party photos, reviews or testimonials. Demo businesses are fictional placeholders.
+
+---
+
+Part of the GENA project · built by [Gena](https://github.com/Gen-alpha235)
