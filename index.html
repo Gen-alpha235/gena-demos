@@ -1,22 +1,123 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GENA Demo Previews</title>
-  <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; background:#f5f9ff; color:#12293f; display:grid; place-items:center; min-height:100vh; margin:0; }
-    .card { background:#fff; border:1px solid #dbeafe; border-radius:18px; padding:2rem 2.5rem; box-shadow:0 10px 30px rgba(30,111,232,.12); }
-    a { display:block; margin:.6rem 0; color:#1e6fe8; font-weight:600; text-decoration:none; }
-    a:hover { text-decoration:underline; }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>GENA — self-hosted AI assistant for Windows</title>
+<meta name="description" content="GENA is a local-first AI assistant for Windows: voice control, a live command centre, an MCP bridge, and an append-only audit ledger." />
+<style>
+  :root{
+    --ink:#0b2138; --ink-soft:#41607f; --blue:#1e6fe8; --blue-deep:#0d3f8f;
+    --sky:#e8f2ff; --line:#d6e6fb; --white:#ffffff; --glow:rgba(30,111,232,.16);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+    color:var(--ink); background:
+      radial-gradient(1100px 520px at 12% -10%, #d9eaff 0%, rgba(217,234,255,0) 60%),
+      radial-gradient(900px 480px at 96% 8%, #eaf4ff 0%, rgba(234,244,255,0) 62%),
+      #f7fbff;
+    line-height:1.6; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1060px;margin:0 auto;padding:56px 22px 64px}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--blue-deep);background:var(--white);
+    border:1px solid var(--line);border-radius:999px;padding:7px 14px;box-shadow:0 6px 18px var(--glow)}
+  .dot{width:7px;height:7px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 4px rgba(34,197,94,.16)}
+  h1{font-size:clamp(34px,6vw,62px);line-height:1.05;margin:22px 0 0;letter-spacing:-.02em}
+  h1 span{color:var(--blue)}
+  .lede{max-width:660px;font-size:clamp(16px,2.1vw,20px);color:var(--ink-soft);margin:18px 0 0}
+  .chips{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 0}
+  .chip{font-size:13px;font-weight:600;color:var(--blue-deep);background:rgba(255,255,255,.78);
+    border:1px solid var(--line);border-radius:10px;padding:8px 12px;backdrop-filter:blur(6px)}
+  .grid{display:grid;gap:16px;margin-top:40px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+  .card{background:rgba(255,255,255,.82);border:1px solid var(--line);border-radius:18px;padding:20px 20px 18px;
+    box-shadow:0 14px 34px rgba(13,63,143,.07);backdrop-filter:blur(8px)}
+  .card h3{margin:0 0 6px;font-size:16px;letter-spacing:-.01em}
+  .card p{margin:0;font-size:14px;color:var(--ink-soft)}
+  .tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+    padding:4px 9px;border-radius:999px;margin-bottom:10px}
+  .live{background:#e7f8ee;color:#0f7a44}
+  .wip{background:#eef4ff;color:#1e5fbb}
+  h2{font-size:24px;letter-spacing:-.01em;margin:56px 0 6px}
+  .muted{color:var(--ink-soft);font-size:15px;margin:0 0 18px}
+  .demos{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+  .demo{display:block;text-decoration:none;color:inherit;background:var(--white);border:1px solid var(--line);
+    border-radius:16px;padding:18px;transition:transform .18s ease,box-shadow .18s ease}
+  .demo:hover{transform:translateY(-2px);box-shadow:0 16px 36px rgba(13,63,143,.12)}
+  .demo strong{display:block;font-size:16px;margin-bottom:4px}
+  .demo small{color:var(--ink-soft)}
+  .flow{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-top:18px}
+  .step{border:1px dashed var(--line);border-radius:14px;padding:14px;background:rgba(255,255,255,.7)}
+  .step b{display:block;font-size:13px;color:var(--blue-deep)}
+  .step span{font-size:13px;color:var(--ink-soft)}
+  table{width:100%;border-collapse:collapse;margin-top:18px;background:var(--white);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  th,td{text-align:left;padding:12px 14px;font-size:14px;border-bottom:1px solid #eef4fb}
+  th{font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--ink-soft);background:#fbfdff}
+  tr:last-child td{border-bottom:none}
+  footer{margin-top:56px;padding-top:22px;border-top:1px solid var(--line);color:var(--ink-soft);font-size:13px;
+    display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
+  footer a{color:var(--blue);text-decoration:none;font-weight:600}
+  .note{margin-top:14px;font-size:12.5px;color:#6b809b}
+</style>
 </head>
 <body>
-  <div class="card">
-    <h1>GENA demo previews</h1>
-    <p>Placeholder businesses, internal drafts only.</p>
-    <a href="demo-a-repair/">Demo A — Repair shop</a>
-    <a href="demo-b-tours/">Demo B — Tour operator</a>
+<main class="wrap">
+
+  <span class="eyebrow"><i class="dot"></i> Local-first · Windows 11</span>
+  <h1>GENA — an assistant that <span>acts on the machine</span>, then writes down what it did.</h1>
+  <p class="lede">Not a chat wrapper. GENA runs on the PC: wake-word voice control, a command centre that reads real state files, an MCP bridge that lets coding agents drive local tools, and an append-only ledger behind every action.</p>
+
+  <div class="chips">
+    <span class="chip">Voice loop + barge-in</span>
+    <span class="chip">Approvals gate</span>
+    <span class="chip">Append-only audit log</span>
+    <span class="chip">MCP bridge</span>
+    <span class="chip">No unsourced numbers</span>
   </div>
+
+  <section class="grid">
+    <article class="card"><span class="tag live">Running</span><h3>Voice control</h3><p>Wake word, interruptible speech, offline TTS voices, per-region voice switching — muted on demand, never listening silently.</p></article>
+    <article class="card"><span class="tag live">Running</span><h3>Command centre</h3><p>A dashboard that reads live state files: service health, model availability, job status. No mock data on screen.</p></article>
+    <article class="card"><span class="tag live">Running</span><h3>Approvals + audit</h3><p>Risky tool calls stop at a gate. Every call and result lands in an append-only ledger you can read back.</p></article>
+    <article class="card"><span class="tag live">Running</span><h3>MCP bridge</h3><p>Claude Code, Codex, Gemini CLI and OpenCode can drive local tools through the same gate, with takeover and session resume.</p></article>
+    <article class="card"><span class="tag live">Running</span><h3>Engineering module</h3><p>Computation that refuses to print a number without its source; checked against published benchmarks before it is trusted.</p></article>
+    <article class="card"><span class="tag wip">In progress</span><h3>Ops extensions</h3><p>WiFi voucher billing on PHPNuxBill/MikroTik, seller-message automation and a WhatsApp bridge — built on top of the core.</p></article>
+  </section>
+
+  <h2>Demo previews</h2>
+  <p class="muted">Static previews used to agree on layout and copy before any client build. Placeholder businesses only — no real client data.</p>
+  <div class="demos">
+    <a class="demo" href="demo-a-repair/"><strong>Demo A — Repair shop</strong><small>Landing page: service list, booking route, trust signals.</small></a>
+    <a class="demo" href="demo-b-tours/"><strong>Demo B — Tour operator</strong><small>Landing page: itinerary cards, enquiry flow, WhatsApp handoff.</small></a>
+  </div>
+
+  <h2>How a request moves</h2>
+  <p class="muted">One path for every action, whether it starts from my voice, the dashboard or an external coding agent.</p>
+  <div class="flow">
+    <div class="step"><b>1 · Intent</b><span>Voice, dashboard or MCP call is parsed into one intent.</span></div>
+    <div class="step"><b>2 · Gate</b><span>Risk is scored; anything destructive waits for explicit consent.</span></div>
+    <div class="step"><b>3 · Act</b><span>A tool runs on the host with the scope it was granted.</span></div>
+    <div class="step"><b>4 · Record</b><span>Call, result and intent are appended to the ledger.</span></div>
+  </div>
+
+  <h2>Status, honestly</h2>
+  <table>
+    <thead><tr><th>Area</th><th>State</th></tr></thead>
+    <tbody>
+      <tr><td>Core assistant (Windows)</td><td>Private while the self-edit fence and vault review finishes</td></tr>
+      <tr><td>Demo previews</td><td>Public (this repo)</td></tr>
+      <tr><td>MCP bridge</td><td>Running locally</td></tr>
+      <tr><td>WiFi billing / seller automation</td><td>In progress</td></tr>
+    </tbody>
+  </table>
+  <p class="note">This page contains no client data and no third-party photos, reviews or testimonials. Demo businesses are fictional placeholders.</p>
+
+  <footer>
+    <span>Built by <a href="https://github.com/Gen-alpha235">Gena</a> · Python · local models · MCP</span>
+    <span><a href="https://github.com/Gen-alpha235/gena-demos">Source</a></span>
+  </footer>
+</main>
 </body>
 </html>
