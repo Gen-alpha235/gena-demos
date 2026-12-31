@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GENA Studio — Web Pages for Local Businesses (Draft)</title>
+  <meta name="description" content="Draft portfolio: mobile-first starter landing pages, web audits, and reusable templates for local businesses. Placeholder demos only." />
+  <style>
+    :root {
+      --blue: #1e6fe8;
+      --blue-dark: #123a63;
+      --light: #f0f7ff;
+      --line: #dbeafe;
+      --ink: #12293f;
+      --muted: #56728a;
+      --card: #ffffff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--light);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 1.25rem; }
+    header { background: #fff; border-bottom: 1px solid var(--line); }
+    .nav { display: flex; align-items: center; justify-content: space-between; padding: 1rem 0; }
+    .brand { font-weight: 800; color: var(--blue-dark); letter-spacing: .02em; }
+    .nav a { color: var(--blue); text-decoration: none; font-weight: 600; }
+    .hero { padding: 3.5rem 0 2.5rem; text-align: center; }
+    .hero h1 { font-size: clamp(1.7rem, 4vw, 2.6rem); margin: 0 0 .75rem; color: var(--blue-dark); }
+    .hero p { max-width: 620px; margin: 0 auto 1.5rem; color: var(--muted); }
+    .btns { display: flex; gap: .75rem; justify-content: center; flex-wrap: wrap; }
+    .btn { display: inline-block; padding: .7rem 1.25rem; border-radius: 12px; font-weight: 700; text-decoration: none; }
+    .btn-primary { background: var(--blue); color: #fff; }
+    .btn-ghost { background: #fff; color: var(--blue); border: 1px solid var(--line); }
+    section { padding: 2rem 0; }
+    h2 { color: var(--blue-dark); margin: 0 0 1.25rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.25rem; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 1.5rem; box-shadow: 0 8px 24px rgba(30,111,232,.10); }
+    .card h3 { margin: 0 0 .5rem; color: var(--blue-dark); }
+    .card p { margin: 0; color: var(--muted); }
+    .demo-card { text-decoration: none; color: inherit; display: block; }
+    .demo-card .tag { display: inline-block; font-size: .75rem; font-weight: 700; color: var(--blue); background: var(--light); border: 1px solid var(--line); border-radius: 999px; padding: .15rem .6rem; margin-bottom: .6rem; }
+    .demo-card h3 { margin: 0 0 .35rem; }
+    .demo-card p { color: var(--muted); }
+    .steps { display: flex; flex-wrap: wrap; gap: .75rem; }
+    .step { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: .6rem 1rem; font-weight: 600; color: var(--blue-dark); }
+    footer { padding: 2rem 0 3rem; color: var(--muted); font-size: .9rem; }
+    .draft-note { background: #fff; border: 1px dashed var(--line); border-radius: 14px; padding: 1rem 1.25rem; margin-top: 1.5rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <div class="brand">GENA Studio</div>
+      <a href="#demos">View demos</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <h1>Mobile-first web pages for local businesses</h1>
+      <p>Starter landing pages, simple web audits, and reusable templates that open cleanly on a phone, show the services and contact route, and stay easy to hand off.</p>
+      <div class="btns">
+        <a class="btn btn-primary" href="#demos">See demo pages</a>
+        <a class="btn btn-ghost" href="#services">What we do</a>
+      </div>
+    </section>
+
+    <section id="services">
+      <h2>What we offer</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Free web audit</h3>
+          <p>A one-page review of mobile, contact route, service pages, and the top three improvements to prioritize.</p>
+        </div>
+        <div class="card">
+          <h3>Starter landing page</h3>
+          <p>One to three responsive sections: home, services, contact/WhatsApp route, basic on-page SEO, and pre-handoff screenshots.</p>
+        </div>
+        <div class="card">
+          <h3>Reusable templates</h3>
+          <p>Clean-room starter templates, caption packs, and reply workflow kits for repeatable local-business work.</p>
+        </div>
+        <div class="card">
+          <h3>Testing handoff</h3>
+          <p>Mobile and desktop preview checks before delivery; revision rounds tracked on an approved scope.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="demos">
+      <h2>Demo previews</h2>
+      <div class="grid">
+        <a class="card demo-card" href="../demo-a-repair/">
+          <span class="tag">Demo A</span>
+          <h3>Repair shop</h3>
+          <p>Services, hours, and contact route for a phone and laptop repair business.</p>
+        </a>
+        <a class="card demo-card" href="../demo-b-tours/">
+          <span class="tag">Demo B</span>
+          <h3>Tour operator</h3>
+          <p>Day-trip and guided-visit landing with services and contact details for a local operator.</p>
+        </a>
+      </div>
+      <div class="draft-note">
+        Demo businesses are placeholders. All copy, imagery, and claims are internal drafts until the real business supplies and approves content. No external tracking or third-party scripts are loaded.
+      </div>
+    </section>
+
+    <section>
+      <h2>How a page is built</h2>
+      <div class="steps">
+        <div class="step">1. Style</div>
+        <div class="step">2. Design</div>
+        <div class="step">3. Review</div>
+        <div class="step">4. Test</div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>Internal draft portfolio — GENA service line. Pricing, contact, and payout details are finalized in the proposal drafts; no public offer is active until approved.</p>
+    </div>
+  </footer>
+</body>
+</html>
